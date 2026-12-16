@@ -1,4 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:negaraku/models/catatan.dart';
 import 'package:negaraku/models/libur.dart';
 
 void main() {
@@ -16,7 +17,7 @@ void main() {
       expect(libur.namaLokal, 'Hari Kemerdekaan');
       expect(libur.nama, 'Independence Day');
       expect(libur.kodeNegara, 'ID');
-      expect(libur.nasional, true);
+      expect(libur.global, true);
       expect(libur.jenis, ['Public']);
     });
 
@@ -25,7 +26,7 @@ void main() {
 
       expect(libur.namaLokal, '-');
       expect(libur.nama, '-');
-      expect(libur.nasional, true);
+      expect(libur.global, true);
       expect(libur.jenis, isEmpty);
       expect(libur.hari, '-');
     });
@@ -56,5 +57,15 @@ void main() {
       expect(lampau.sudahLewat, true);
       expect(depan.sudahLewat, false);
     });
+  });
+
+  test('Catatan tetap sama setelah diubah ke JSON dan dibaca lagi', () {
+    const asal = Catatan(
+        id: 1, tanggal: '2026-12-25', teks: 'Cuti', kode: 'ID', jam: 8, menit: 0);
+    final hasil = Catatan.fromJson(asal.toJson());
+
+    expect(hasil.teks, 'Cuti');
+    expect(hasil.labelJam, '08.00');
+    expect(hasil.adaPengingat, true);
   });
 }
